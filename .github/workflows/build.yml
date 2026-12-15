@@ -14,7 +14,22 @@ jobs:
         run: |
           unzip -q -o OfflineAimTrainer_AndroidStudio.zip
           sed -i 's/AimTrainerView())/AimTrainerView(this))/' OfflineAimTrainer/app/src/main/java/com/example/offlineaimtrainer/MainActivity.kt
-          grep -n "setContentView" OfflineAimTrainer/app/src/main/java/com/example/offlineaimtrainer/MainActivity.kt
+          cat >> OfflineAimTrainer/app/build.gradle.kts <<'GRADLE'
+
+          android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+          }
+
+          kotlin {
+              compilerOptions {
+                  jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+              }
+          }
+          GRADLE
+          cat OfflineAimTrainer/app/build.gradle.kts
 
       - uses: actions/setup-java@v4
         with:
